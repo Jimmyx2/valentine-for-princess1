@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day Princess ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8b, #ff99ac);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: rgba(255,255,255,0.7);
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    max-width: 650px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4e8b;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e8b;
+    color: white;
+}
+
+.hidden-message {
+    margin-top: 20px;
+    display: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+<script>
+function showMessage() {
+    // This ensures the music starts when she clicks the button
+    const music = document.getElementById("bgMusic");
+    music.play().catch(error => console.log("Autoplay prevented, playing on click."));
+    
+    document.getElementById("loveMessage").style.display = "block";
+}
+// ... rest of your heart animation code ...
+</script>
+
+<div class="container">
+    <h1>Hey Princess 👑</h1>
+    <h2>Miss Ogumoyero Ayomide Folasayo 💖</h2>
+
+    <p>
+        The love of my life, my comfort space, my peace,  
+        the girl of my dreams, my wish come true.
+    </p>
+
+    <p>
+        I've really cherished all our moments together and I'm looking forward 
+        to more days turning to weeks, more weeks turning to months, 
+        more months turning to years and turning to a lifetime with you.
+    </p>
+
+    <p>
+        I feel so blessed to have you in my life.  
+        You are the best gist I've had my whole life.  
+        I'm so grateful for your presence in my life 
+        and I will forever cherish you baby.
+    </p>
+
+    <button onclick="showMessage()">Click Me Princess 💌</button>
+
+    <div class="hidden-message" id="loveMessage">
+        Happy Valentine’s Day Princess ❤️ <br><br>
+        From your one and only Jimmy 💍
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
